@@ -1,5 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Top10</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2096%2096%22%20aria-hidden%3D%22true%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238f6bff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234b2fae%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2292%22%20height%3D%2292%22%20rx%3D%2226%22%20fill%3D%22url%28%23lg%29%22/%3E%3Cpath%20d%3D%22M28%2030l-3-17%2013%209%2010-13%2010%2013%2013-9-3%2017z%22%20fill%3D%22%23ffd257%22/%3E%3Ctext%20x%3D%2248%22%20y%3D%2270%22%20text-anchor%3D%22middle%22%20font-family%3D%22Poppins%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2240%22%20fill%3D%22%23fff%22%3E10%3C/text%3E%3Cpath%20d%3D%22M24%2080h48%22%20stroke%3D%22%23ffd257%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
 <meta name="claude:search" content="لعبة تخمين بالعربي، فردية أو جماعية. تختار تصنيفًا وجولة وتخمن أعلى عشر إجابات حسب تصويت أو مصدر مذكور، مع خمس محاولات خاطئة ووضع داكن وفاتح.">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Tajawal:wght@400;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -27,6 +28,12 @@ small{color:var(--mut)}h1,h2{text-align:center}
 .box{background:var(--card);border:2px solid var(--acc);border-radius:24px;padding:18px;text-align:center;width:100%;max-width:300px;display:grid;gap:8px}
 .pic{aspect-ratio:1;border-radius:18px;background:var(--tint) center/cover;display:grid;place-items:center;font-size:64px}
 .pos{width:120px;aspect-ratio:3/4;border-radius:16px;margin:auto;background:var(--tint) center/cover}
+.brand{display:grid;justify-items:center;gap:2px;margin:4px 0 8px}.brand h1{margin:4px 0 0;font:800 38px Poppins,Cairo,sans-serif;letter-spacing:1px}
+svg.logo{width:88px;height:88px;stroke:none;fill:none;filter:drop-shadow(0 8px 18px #6b4fd066)}
+.sec{border:2px solid var(--line);border-radius:22px;padding:4px 12px 8px;margin:12px 0}.sec h3{margin:8px 2px;font-size:17px;color:var(--acc)}.sec .pair{margin:6px 0}
+.pair button{position:relative;transition:transform .12s,border-color .15s,background .15s}.pair button.on{box-shadow:0 4px 14px #6b4fd040}.pair button.on::after{content:'✓';position:absolute;top:6px;inset-inline-end:10px;color:var(--acc);font-weight:700}
+.start{display:block;width:100%;font-size:20px;box-shadow:0 8px 20px #6b4fd055}
+.cat{transition:transform .12s,border-color .15s}.cat:hover{border-color:var(--acc)}
 body,button,input{font-family:Tajawal,system-ui,sans-serif}h1,h2,h3{font-family:Cairo,system-ui,sans-serif}.num{font-family:Poppins,Cairo,sans-serif;font-weight:800}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.pair button{display:grid;gap:4px;justify-items:center}.big{font-size:34px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:flex;align-items:center;border:2px solid var(--line);border-radius:99px;background:var(--card);padding:0 6px}.chip input{border:0;background:none;padding:8px;width:130px}.chip button,.add{border-radius:99px;padding:6px 12px}
@@ -72,11 +79,13 @@ function edit(r){screen(settings);app.append(el('h2','',r.t));const c=el('div','
 const m=el('div','');app.append(c,btn('حفظ',()=>{const v=ins.map(i=>i.value.trim().replace(/,/g,' '));if(v.some(x=>!x)){m.textContent='يرجى تعبئة الخانات العشر';return}r.a=v.map(n=>r.a.find(x=>x[0]==n)||[n,'',null,null,[]]);r.x=[];put('ed:'+r.id,v.join(','));m.textContent='تم الحفظ ✅'},'go'),m,btn('استعادة الأصل',()=>{try{localStorage.removeItem('ed:'+r.id)}catch(e){}location.reload()}))}
 function screen(back){app.innerHTML='';const t=el('div','top');const s=btn('',()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme=='dark'?'light':'dark';put('theme',d.dataset.theme)});s.innerHTML=icon('sun');s.setAttribute('aria-label','تغيير الوضع');const h=btn('',start);h.innerHTML=icon('home');h.setAttribute('aria-label','الرئيسية');t.append(h,s);app.append(t);if(back)app.append(btn('→ رجوع',back))}
 let taps=0;
-function start(){g=null;screen();const h=el('h1','big','Top10');h.onclick=()=>{if(++taps>=5){taps=0;settings()}};app.append(h);
-const m=el('div','pair');[['لعب فردي',true,'👤'],['لعب جماعي',false,'👥']].forEach(([t,v,ic])=>{const b=btn('',()=>{solo=v;start()},solo==v?'on':'');b.append(el('span','big',ic),el('b','',t));m.append(b)});app.append(m);
-if(!solo){const c=el('div','chips');names.forEach((n,i)=>{const chip=el('span','chip'),e=el('input');e.value=n;e.oninput=()=>names[i]=e.value;chip.append(e);if(names.length>2)chip.append(btn('×',()=>{names.splice(i,1);start()}));c.append(chip)});c.append(btn('+ فريق',()=>{names.push('الفريق '+(names.length+1));start()},'add'));app.append(c)}
-const d=el('div','pair');Object.entries(LV).forEach(([k,v])=>{const b=btn('',()=>{lv=k;start()},lv==k?'on':'');b.append(el('b','num',v[0]),el('small','',v[1]));d.append(b)});app.append(d);
-if(!solo){const ar=el('div','row');[['كرت القرعة لكل فريق',false],['أفضلية لغير البادئ',true]].forEach(([x,v])=>ar.append(btn(x,()=>{adv=v;put('adv',v?'1':'0');start()},adv==v?'on':'')));app.append(ar)}const go=btn('ابدأ',()=>{pts=names.map(()=>0);turn=0;cats()},'go');go.style.width='100%';app.append(go)}
+const LOGO='<svg class="logo" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f6bff"/><stop offset="1" stop-color="#4b2fae"/></linearGradient></defs><rect x="2" y="2" width="92" height="92" rx="26" fill="url(#lg)"/><path d="M28 30l-3-17 13 9 10-13 10 13 13-9-3 17z" fill="#ffd257"/><text x="48" y="70" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="40" fill="#fff">10</text><path d="M24 80h48" stroke="#ffd257" stroke-width="5" stroke-linecap="round"/></svg>';
+function section(title){const s=el('section','sec');s.append(el('h3','',title));app.append(s);return s}
+function start(){g=null;screen();const hd=el('div','brand');hd.innerHTML=LOGO;const h=el('h1','','Top10');h.onclick=()=>{if(++taps>=5){taps=0;settings()}};hd.append(h,el('small','','خمّن العشرة الكبار 👑'));app.append(hd);
+const sm=section('نمط اللعب:'),m=el('div','pair');[['لعب فردي',true,'👤','تحدَّ نفسك'],['لعب جماعي',false,'👥','فرق وبطاقات']].forEach(([t,v,ic,sub])=>{const b=btn('',()=>{solo=v;start()},solo==v?'on':'');b.append(el('span','big',ic),el('b','',t),el('small','',sub));b.setAttribute('aria-pressed',solo==v);m.append(b)});sm.append(m);
+if(!solo){const c=el('div','chips');names.forEach((n,i)=>{const chip=el('span','chip'),e=el('input');e.value=n;e.oninput=()=>names[i]=e.value;chip.append(e);if(names.length>2)chip.append(btn('×',()=>{names.splice(i,1);start()}));c.append(chip)});c.append(btn('+ فريق',()=>{names.push('الفريق '+(names.length+1));start()},'add'));sm.append(c)}
+const sd=section('الصعوبة:'),d=el('div','pair'),LN={easy:['سهل','🟢'],basic:['عادي','🟡'],hard:['صعب','🟠'],impossible:['مستحيل','🔴']};Object.entries(LV).forEach(([k,v])=>{const b=btn('',()=>{lv=k;start()},lv==k?'on':'');b.append(el('b','',LN[k][1]+' '+LN[k][0]),el('small','',v[1]));b.setAttribute('aria-pressed',lv==k);d.append(b)});sd.append(d);
+if(!solo){const ar=el('div','row');[['كرت القرعة لكل فريق',false],['أفضلية لغير البادئ',true]].forEach(([x,v])=>ar.append(btn(x,()=>{adv=v;put('adv',v?'1':'0');start()},adv==v?'on':'')));section('البطاقة الإضافية:').append(ar)}const go=btn('ابدأ ▶',()=>{pts=names.map(()=>0);turn=0;cats()},'go start');app.append(go)}
 function wheel(){const p=el('div','pop'),b=el('div','box'),w=el('h1','',names[0]);b.append(el('h2','','من يبدأ؟ 🎲'),w);p.append(b);app.append(p);const win=Math.random()*names.length|0;let n=0;const spin=()=>{if(!w.isConnected)return;w.textContent=names[n%names.length];if(n>=names.length*3&&n%names.length==win){turn=win;w.textContent='يبدأ: '+names[win];b.append(btn('سحب البطاقات',()=>{p.remove();draw(0)},'go'))}else{n++;setTimeout(spin,110)}};spin()}
 function anyRound(){let p=R.filter(r=>!played().includes(r.id));begin(rnd(p.length?p:R),cats)}
 function cats(){screen(start);app.append(btn('🎲 جولة عشوائية من جميع الفئات',anyRound,'go'));const c=el('div','grid col');CATS.forEach(k=>{const n=R.filter(r=>r.c==k).length,b=btn('',()=>cat(k),'cat');b.innerHTML=icon(k)+'<b>'+k+'</b><small>'+(n?n+' جولة':'قريبًا')+'</small>';c.append(b)});app.append(c)}
@@ -120,7 +129,7 @@ if(k=='ban'){const p=el('div','pop'),b=el('div','box'),i=el('input');i.placehold
 spend(k);
 if(k=='bribe'){g.t[nextFoe()].bribed=turn;g.note='بانتظار خطأ الخصم'}else if(k=='mirror')apply(g.lastPos.k);else apply(k);play()}
 function quit(){choose('تأكيد الانسحاب؟',[['نعم، أنسحب',()=>{me().out=true;g.msg='تم الانسحاب';if(solo)g.end=true;else{pass();check()}play()}]])}
-const pool=()=>[...new Map([...(POOLS[g.r.p]||[]),...g.r.x,...g.r.a].map(i=>[i[0],i])).values()].sort((a,b)=>a[0].localeCompare(b[0]));
+const pool=()=>{const ans=[...g.r.a,...g.r.x],used=new Set(ans.flatMap(i=>[i[0],i[1]].filter(Boolean).map(norm)));return[...new Map([...(POOLS[g.r.p]||[]).filter(i=>![i[0],i[1]].filter(Boolean).some(k=>used.has(norm(k)))),...ans].map(i=>[i[0],i])).values()].sort((a,b)=>a[0].localeCompare(b[0]))};
 function card(k,info){const it=g.a[k],a=it[0],key='img:'+g.r.ty+':'+a,p=el('div','pop'),b=el('div','box'),pic=el('div','pic',get(key)?'':a[0]);if(get(key))pic.style.backgroundImage='url('+get(key)+')';
 b.append(pic,el('h2','','#'+(k+1)+' '+label(it)),el('div','',it[2]||(g.r.c=='انمي'&&g.r.ty!='fr'?'عدد الأصوات غير متوفر':'')));
 if(a=='Rocks')b.append(btn('⚠️ تنبيه حرق',()=>choose('هل أنت متأكد؟',[['نعم',()=>info('الاسم الكامل','روكس دي زيبيك')],['لا',()=>{}]])));if(info){b.append(el('small','','المرجع: '+g.r.s),btn('إضافة صورة',()=>pickImg(key,()=>{p.remove();card(k,true)})),btn('إغلاق',()=>p.remove()))}else setTimeout(()=>p.remove(),2500);
@@ -151,7 +160,11 @@ g.msg=rnd(['إجابة خاطئة','حاول مرة أخرى','ليست هذه',
 const SPT_EN={"الحديقة السرية": "The Secret Garden", "دروب ريمي": "Remi, Nobody's Girl", "باتمان": "Batman", "أنا وأخي": "Baby and Me", "عهد الأصدقاء": "Romeo's Blue Skies", "بليزين تينز": "Blazing Teens", "دراغون بول z": "Dragon Ball Z", "المقاتل النبيل": "Virtua Fighter", "القناص": "Hunter x Hunter", "سابق ولاحق": "Bakuso Kyodai Let's & Go", "ايميلي": "Emily of New Moon", "فرسان الأرض": "Ronin Warriors", "دراغون بول": "Dragon Ball", "دري لاند": "Dream Land", "الشبح": "Ghost", "ينبوع الأحلام": "Fountain of Dreams", "بابار فيل": "Babar", "دروبي": "Dooby", "مدينة النخيل": "Palm Town"};
 fetch('views.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
 const all=Object.entries(d.views).sort((a,b)=>b[1]-a[1]).map(([n,v])=>[SPT_EN[n]||n,SPT_EN[n]?n:'',v.toLocaleString('en')+' مشاهدة',String(v),[]]);
-R.unshift({id:'spt',c:'اغاني وموسيقى',t:'أشهر 10 شارات سبيستون حسب مشاهدات يوتيوب',s:'مشاهدات YouTube، آخر تحديث '+d.updated,ty:'SPT',p:'p_spt',a:all.slice(0,10),x:[]});POOLS.p_spt=all;
+R.unshift({id:'spt',c:'اغاني وموسيقى',t:'أكثر 10 شارات سبيستون استماعًا',s:'مشاهدات YouTube، آخر تحديث '+d.updated,ty:'SPT',p:'p_spt',a:all.slice(0,10),x:[]});POOLS.p_spt=all;
+// قائمة MAL المحدّثة تضاف لخيارات التخمين
+const mal=d.mal||[],base=t=>t.replace(/\s*[:\-]?\s*(\d+(st|nd|rd|th) Season|Season \d+|Part \d+|Final Season|The Final).*$/i,'').trim();
+const addTo=(id,names)=>{const r=R.find(x=>x.id===id);if(!r)return;const seen=new Set((POOLS[r.p]||[]).map(i=>norm(i[0])));names.forEach(n=>{if(n&&!seen.has(norm(n))){seen.add(norm(n));POOLS[r.p].push([n,'',null,null,[]])}})};
+addTo('r03',mal);addTo('r04',mal.map(base));
 }).catch(()=>{});
 start();
 </script></body></html>
